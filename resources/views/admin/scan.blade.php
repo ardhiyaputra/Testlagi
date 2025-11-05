@@ -11,47 +11,52 @@
         <p><strong>Event:</strong> <span id="eventTitle"></span></p>
         <p><strong>User:</strong> <span id="userName"></span></p>
         <p><strong>Class:</strong> <span id="ticketClass"></span></p>
-        <p><strong>Quantity:</strong> <span id="ticketQty"></span></p>
+        <p><strong>Ticket No:</strong> <span id="ticketQty"></span></p>
         <p><strong>Status:</strong> <span id="ticketStatus"></span></p>
     </div>
 </div>
 
-<!-- Library html5-qrcode -->
 <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const resultDiv = document.getElementById("result");
-        const reader = new Html5Qrcode("reader");
+document.addEventListener("DOMContentLoaded", function() {
+    const resultDiv = document.getElementById("result");
+    const reader = new Html5Qrcode("reader");
 
-        function onScanSuccess(decodedText, decodedResult) {
-            try {
-                const data = JSON.parse(decodedText);
+    function onScanSuccess(decodedText, decodedResult) {
+        try {
+            const data = JSON.parse(decodedText);
+            console.log("QR Data:", data);
 
-                // Isi data ke tampilan
-                document.getElementById("eventTitle").innerText = data.event_title;
-                document.getElementById("userName").innerText = data.user_name;
-                document.getElementById("ticketClass").innerText = data.class;
-                document.getElementById("ticketQty").innerText = data.quantity;
-                document.getElementById("ticketStatus").innerText = data.status;
-
-                resultDiv.style.display = "block";
-                reader.stop(); // stop scanning setelah dapat hasil
-            } catch (e) {
-                alert("⚠️ QR Code tidak valid.");
+            function getValue(...keys) {
+                for (const key of keys) {
+                    if (data[key] !== undefined && data[key] !== null && data[key] !== "") {
+                        return data[key];
+                    }
+                }
+                return "N/A";
             }
-        }
 
-        function onScanFailure(error) {
-            // bisa dikosongin
-        }
+            document.getElementById("eventTitle").innerText = getValue("event_title", "event", "title");
+            document.getElementById("userName").innerText = getValue("user_name", "user", "name");
+            document.getElementById("ticketClass").innerText = getValue("class", "ticket_class", "category");
+            document.getElementById("ticketQty").innerText = getValue("quantity", "qty", "jumlah", "tickets", "count", "total", "ticket_number");
+            document.getElementById("ticketStatus").innerText = getValue("status", "ticket_status", "state");
 
-        reader.start(
-            { facingMode: "environment" }, // kamera belakang
-            { fps: 10, qrbox: 250 },
-            onScanSuccess,
-            onScanFailure
-        );
-    });
+            resultDiv.style.display = "block";
+            reader.stop();
+        } catch (e) {
+            alert("⚠️ QR Code tidak valid atau format JSON salah.");
+            console.error(e);
+        }
+    }
+
+    reader.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+        onScanSuccess,
+        (error) => {}
+    );
+});
 </script>
 @endsection

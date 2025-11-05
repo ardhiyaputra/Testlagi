@@ -4,29 +4,32 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Event;
+use App\Models\Creator; // ✅ TAMBAHAN
 
 class EventController extends Controller
 {
     // ================== ADMIN ==================
     public function index()
     {
-        $events = Event::latest()->get();
+        $events = Event::with('creator')->latest()->get(); // ✅ TAMBAHAN: with creator
         return view('admin.events.index', compact('events'));
     }
 
     public function create()
     {
-        return view('admin.events.create');
+        $creators = Creator::orderBy('name')->get(); // ✅ TAMBAHAN
+        return view('admin.events.create', compact('creators'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'creator_id' => 'nullable|exists:creators,id', // ✅ TAMBAHAN
             'title' => 'required|string|max:255',
             'description' => 'required',
             'event_date' => 'required|date',
             'location' => 'nullable|string|max:255',
-            'category' => 'required|in:featured,upcoming', // ✅ TAMBAHAN
+            'category' => 'required|in:featured,upcoming',
             'quota' => 'required|integer|min:1',
             'regular_quota' => 'nullable|integer|min:0',
             'regular_price' => 'nullable|numeric|min:0',
@@ -54,17 +57,19 @@ class EventController extends Controller
 
     public function edit(Event $event)
     {
-        return view('admin.events.edit', compact('event'));
+        $creators = Creator::orderBy('name')->get(); // ✅ TAMBAHAN
+        return view('admin.events.edit', compact('event', 'creators'));
     }
 
     public function update(Request $request, Event $event)
     {
         $validated = $request->validate([
+            'creator_id' => 'nullable|exists:creators,id', // ✅ TAMBAHAN
             'title' => 'required|string|max:255',
             'description' => 'required',
             'event_date' => 'required|date',
             'location' => 'nullable|string|max:255',
-            'category' => 'required|in:featured,upcoming', // ✅ TAMBAHAN
+            'category' => 'required|in:featured,upcoming',
             'quota' => 'required|integer|min:1',
             'regular_quota' => 'nullable|integer|min:0',
             'regular_price' => 'nullable|numeric|min:0',
@@ -121,6 +126,7 @@ class EventController extends Controller
         if ($event->is_hidden) {
             abort(404);
         }
+        $event->load('creator'); // ✅ TAMBAHAN: load creator relationship
         return view('events.show', compact('event'));
     }
 
@@ -129,6 +135,7 @@ class EventController extends Controller
         if ($event->is_hidden) {
             abort(404);
         }
+        $event->load('creator'); // ✅ TAMBAHAN: load creator relationship
         return view('events.detail', compact('event'));
     }
 }

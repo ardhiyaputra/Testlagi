@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\StatisticController;
+use App\Http\Controllers\CreatorController; // ✅ TAMBAHAN
 use App\Models\Event;
 
 /*
@@ -41,6 +42,10 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// ================= CREATORS (PUBLIC) ================= ✅ TAMBAHAN
+Route::get('/creators', [CreatorController::class, 'index'])->name('creators.index');
+Route::get('/creators/{slug}', [CreatorController::class, 'show'])->name('creators.show');
+
 // ================= ADMIN =================
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
@@ -70,6 +75,11 @@ Route::middleware(['auth', 'admin'])
         // ✅ Scan QR Code (Panitia/Admin)
         Route::get('/scan-ticket', [TicketController::class, 'adminScanPage'])->name('tickets.scan');
         Route::post('/scan-ticket/verify', [TicketController::class, 'adminVerifyScan'])->name('tickets.verify');
+
+        // ================= CRUD CREATORS ================= ✅ TAMBAHAN
+        Route::resource('creators', CreatorController::class)->except(['show']);
+        Route::post('/creators/{creator}/toggle-featured', [CreatorController::class, 'toggleFeatured'])
+            ->name('creators.toggleFeatured');
     });
 
 // ================= USER =================
@@ -89,6 +99,14 @@ Route::middleware(['auth'])->group(function () {
 
     // Submit payment
     Route::post('/tickets/{ticket}/process-payment', [TicketController::class, 'processPayment'])->name('tickets.processPayment');
+
+    // ================= FOLLOW CREATOR ================= ✅ TAMBAHAN
+    Route::post('/creators/{creator}/toggle-follow', [CreatorController::class, 'toggleFollow'])
+        ->name('creators.toggleFollow');
+
+    // ================= CANCEL TICKET (BONUS) ================= ✅ TAMBAHAN
+    Route::delete('/tickets/{ticket}/cancel', [TicketController::class, 'cancel'])
+        ->name('tickets.cancel');
 });
 
 // ================= EVENT DETAIL =================

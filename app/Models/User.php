@@ -18,8 +18,25 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
+    protected $casts = [
+        'is_admin' => 'boolean',
+    ];
+
     public function tickets()
     {
         return $this->hasMany(Ticket::class);
+    }
+
+    // ✅ TAMBAHAN: Relasi following creators
+    public function followingCreators()
+    {
+        return $this->belongsToMany(Creator::class, 'creator_user')
+            ->withTimestamps();
+    }
+
+    // Check if user is following a creator
+    public function isFollowing($creatorId)
+    {
+        return $this->followingCreators()->where('creator_id', $creatorId)->exists();
     }
 }

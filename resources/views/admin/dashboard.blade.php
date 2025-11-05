@@ -2,9 +2,8 @@
 
 @section('content')
 <style>
-    /* Custom CSS for Professional Dark Admin Panel Styling */
     .admin-panel-container {
-        background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        background: linear-gradient(135deg, #000000ff 0%, #000000ff 100%);
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         padding: 3rem 0;
         color: #ffffff;
