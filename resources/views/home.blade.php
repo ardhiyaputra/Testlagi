@@ -2,8 +2,6 @@
 
 @section('content')
 <div class="container mt-4">
-    
-    {{-- Featured Events Slider --}}
     <h2 class="mb-3 fw-bold event-section-title">★ Featured Events</h2>
     
     @if($featuredEvents->count())
@@ -51,7 +49,6 @@
     </div>
     @endif
 
-    {{-- GIF Banner Section with Description --}}
     <div class="gif-banner-section my-4">
         <div class="row g-4 align-items-center">
             <div class="col-md-7">
@@ -94,7 +91,6 @@
         </div>
     </div>
 
-    {{-- Upcoming Events Slider --}}
    <h2 id="upcoming-events" class="mb-3 mt-4 fw-bold event-section-title">⊡  Upcoming Events</h2>
     @if($upcomingEvents->count())
     <div class="event-slider-wrapper position-relative mb-4">
@@ -166,7 +162,6 @@
   transform: scale(1);
 }
 
-/* Event Slider - NO SCROLLBAR */
 .event-slider {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -200,7 +195,6 @@
     transform: scale(1.05);
 }
 
-/* Button Styling */
 .btn-unique {
     position: relative;
     background: linear-gradient(135deg, #4a90e2, #357ABD);
@@ -219,7 +213,6 @@
     box-shadow: 0 6px 16px rgba(74, 144, 226, 0.5);
 }
 
-/* GIF Banner Section */
 .gif-banner-section {
     padding: 20px 0;
 }
@@ -246,7 +239,6 @@
     transition: opacity 0.5s ease;
 }
 
-/* Banner Description */
 .banner-description {
     padding: 0 20px;
 }
@@ -310,7 +302,6 @@
     color: white;
 }
 
-/* Dark Mode Support */
 body.dark-mode .banner-wrapper {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -362,13 +353,13 @@ body.dark-mode .highlight-text {
 
 
     .event-section-title {
-    font-size: 1.35rem; /* lebih kecil dari sebelumnya */
+    font-size: 1.35rem; 
     font-weight: 700;
-    color: #111827; /* light mode */
+    color: #111827; 
 }
 
 body.dark-mode .event-section-title {
-    color: #f9fafb; /* dark mode */
+    color: #f9fafb; 
 }
 
 

@@ -19,7 +19,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Pivot table untuk follow system
         Schema::create('creator_user', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
@@ -29,7 +28,6 @@ return new class extends Migration
             $table->unique(['user_id', 'creator_id']); // Prevent duplicate follows
         });
 
-        // Add creator_id to events table
         Schema::table('events', function (Blueprint $table) {
             $table->foreignId('creator_id')->nullable()->after('id')->constrained()->onDelete('set null');
         });

@@ -28,7 +28,6 @@ class Ticket extends Model
         return $this->belongsTo(User::class);
     }
 
-    // Generate QR Code data per ticket quantity
     public function getQrDataAttribute()
     {
         $qrCodes = [];

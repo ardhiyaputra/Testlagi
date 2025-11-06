@@ -6,11 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Ticket;
 use App\Models\Event;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
-use Carbon\Carbon; // ✅ Tambahan untuk cek tanggal
+use Carbon\Carbon; 
 
 class TicketController extends Controller
 {
-    // ================= ADMIN =================
     public function index()
     {
         $tickets = Ticket::with(['user', 'event'])->latest()->get();
@@ -34,8 +33,6 @@ class TicketController extends Controller
         $ticket->update(['status' => 'rejected']);
         return back()->with('success', 'Tiket berhasil ditolak dan quota dikembalikan.');
     }
-
-    // ================= ADMIN SCAN QR =================
     public function adminScanPage()
     {
         return view('admin.scan');
@@ -74,7 +71,6 @@ class TicketController extends Controller
         return response()->json(['status' => 'error', 'message' => 'Invalid ticket status.']);
     }
 
-    // ================= ENTRY SCAN QR =================
     public function entryScanPage()
     {
         return view('tickets.scan');
@@ -118,7 +114,6 @@ class TicketController extends Controller
         }
     }
 
-    // ================= USER =================
     public function myTickets()
     {
         $tickets = auth()->user()->tickets()->with('event')->latest()->get();
@@ -138,11 +133,8 @@ class TicketController extends Controller
         $qrCodes = $ticket->qr_data;
         return view('tickets.qr', compact('ticket', 'qrCodes'));
     }
-
-    // ================= BOOK =================
     public function store(Request $request, Event $event)
     {
-        // ✅ Tambahan: Cek apakah event sudah kadaluarsa
         if ($event->isExpired()) {
             return back()->withErrors(['error' => 'Event sudah berakhir dan tidak bisa dibeli.']);
         }
@@ -201,7 +193,6 @@ class TicketController extends Controller
             ->with('success', 'Pemesanan berhasil! Silakan lakukan pembayaran.');
     }
 
-    // ================= PAYMENT =================
     public function payment(Ticket $ticket)
     {
         if ($ticket->user_id !== auth()->id()) {
@@ -242,7 +233,6 @@ class TicketController extends Controller
             ->with('success', 'Pembayaran berhasil disubmit. Menunggu konfirmasi dari admin.');
     }
 
-    // ================= BONUS: CANCEL TICKET =================
     public function cancel(Ticket $ticket)
     {
         if ($ticket->user_id !== auth()->id()) {

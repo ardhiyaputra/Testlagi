@@ -5,17 +5,14 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     
-    {{-- Creator Header --}}
     <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl p-8 mb-8 text-white">
         <div class="flex flex-col md:flex-row items-center gap-6">
-            {{-- Avatar --}}
             <div class="w-32 h-32 rounded-full overflow-hidden ring-4 ring-white shadow-xl flex-shrink-0">
                 <img src="{{ $creator->avatar_url }}" 
                      alt="{{ $creator->name }}"
                      class="w-full h-full object-cover">
             </div>
             
-            {{-- Info --}}
             <div class="flex-1 text-center md:text-left">
                 <h1 class="text-4xl font-bold mb-2">{{ $creator->name }}</h1>
                 
@@ -33,7 +30,6 @@
                 </div>
             </div>
             
-            {{-- Follow Button --}}
             @auth
             <div class="flex-shrink-0">
                 <button onclick="toggleFollow({{ $creator->id }})" 
@@ -54,7 +50,6 @@
         </div>
     </div>
 
-    {{-- Upcoming Events --}}
     @if($upcomingEvents->count() > 0)
     <div class="mb-12">
         <h2 class="text-2xl font-bold mb-6">🎉 Upcoming Events</h2>
@@ -88,7 +83,6 @@
     </div>
     @endif
 
-    {{-- Past Events --}}
     @if($pastEvents->count() > 0)
     <div>
         <h2 class="text-2xl font-bold mb-6">📚 Past Events</h2>
@@ -113,7 +107,6 @@
     </div>
     @endif
 
-    {{-- Empty State --}}
     @if($upcomingEvents->count() === 0 && $pastEvents->count() === 0)
     <div class="text-center py-12">
         <p class="text-gray-500 text-lg">Creator ini belum memiliki event.</p>
@@ -142,7 +135,6 @@ async function toggleFollow(creatorId) {
         const data = await response.json();
         
         if (data.success) {
-            // Update button
             btn.dataset.following = data.is_following;
             text.textContent = data.is_following ? '✓ Following' : '+ Follow';
             
@@ -152,7 +144,6 @@ async function toggleFollow(creatorId) {
                 btn.className = 'px-6 py-3 rounded-lg font-semibold transition shadow-lg bg-purple-600 text-white hover:bg-purple-700';
             }
             
-            // Update count
             countEl.textContent = data.followers_count;
         }
     } catch (error) {

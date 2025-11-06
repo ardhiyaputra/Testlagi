@@ -23,7 +23,6 @@ class Creator extends Model
         'is_featured' => 'boolean',
     ];
 
-    // Auto-generate slug saat create
     protected static function boot()
     {
         parent::boot();
@@ -41,13 +40,11 @@ class Creator extends Model
         });
     }
 
-    // Relasi ke events
     public function events()
     {
         return $this->hasMany(Event::class);
     }
 
-    // Event yang akan datang (event_date >= now)
     public function upcomingEvents()
     {
         return $this->hasMany(Event::class)
@@ -56,7 +53,6 @@ class Creator extends Model
             ->orderBy('event_date', 'asc');
     }
 
-    // Event yang sudah lewat (event_date < now)
     public function pastEvents()
     {
         return $this->hasMany(Event::class)
@@ -65,43 +61,38 @@ class Creator extends Model
             ->orderBy('event_date', 'desc');
     }
 
-    // Relasi followers (many to many)
     public function followers()
     {
         return $this->belongsToMany(User::class, 'creator_user')
             ->withTimestamps();
     }
 
-    // Check apakah user sudah follow creator ini
     public function isFollowedBy($userId)
     {
         return $this->followers()->where('user_id', $userId)->exists();
     }
 
-    // Toggle follow/unfollow
     public function toggleFollow($userId)
     {
         if ($this->isFollowedBy($userId)) {
-            // Unfollow
+        
             $this->followers()->detach($userId);
             $this->decrement('followers_count');
-            return false; // Not following anymore
+            return false; 
         } else {
-            // Follow
+         
             $this->followers()->attach($userId);
             $this->increment('followers_count');
-            return true; // Now following
+            return true; 
         }
     }
 
-    // Get avatar URL
     public function getAvatarUrlAttribute()
     {
         if ($this->avatar) {
             return asset('storage/' . $this->avatar);
         }
         
-        // Default avatar dengan initial
         $initial = strtoupper(substr($this->name, 0, 1));
         return "https://ui-avatars.com/api/?name=" . urlencode($this->name) . "&size=200&background=random";
     }

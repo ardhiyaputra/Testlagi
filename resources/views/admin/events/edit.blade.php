@@ -13,7 +13,6 @@
                         @csrf
                         @method('PUT')
 
-                        <!-- Title -->
                         <div class="mb-3">
                             <label for="title" class="form-label">Judul Event *</label>
                             <input type="text" name="title" id="title" value="{{ old('title', $event->title) }}" 
@@ -23,7 +22,6 @@
                             @enderror
                         </div>
 
-                        <!-- Description -->
                         <div class="mb-3">
                             <label for="description" class="form-label">Deskripsi *</label>
                             <textarea name="description" id="description" rows="5" 
@@ -34,7 +32,6 @@
                             @enderror
                         </div>
 
-                        <!-- ✅ KATEGORI -->
                         <div class="mb-3">
                             <label for="category" class="form-label">Category *</label>
                             <select name="category" id="category" class="form-select @error('category') is-invalid @enderror" required>
@@ -51,7 +48,6 @@
                             @enderror
                         </div>
 
-                        <!-- Event Date -->
                         <div class="mb-3">
                             <label for="event_date" class="form-label">Tanggal Event *</label>
                             <input type="datetime-local" name="event_date" id="event_date" 
@@ -62,7 +58,6 @@
                             @enderror
                         </div>
 
-                        <!-- Location -->
                         <div class="mb-3">
                             <label for="location" class="form-label">Lokasi</label>
                             <input type="text" name="location" id="location" value="{{ old('location', $event->location) }}" 
@@ -72,7 +67,6 @@
                             @enderror
                         </div>
 
-                        <!-- Total Quota -->
                         <div class="mb-3">
                             <label for="quota" class="form-label">Total Kuota *</label>
                             <input type="number" name="quota" id="quota" value="{{ old('quota', $event->quota) }}" 
@@ -82,7 +76,6 @@
                             @enderror
                         </div>
 
-                        <!-- Regular Ticket -->
                         <div class="mb-3 p-3 bg-light rounded">
                             <h5 class="mb-3">Tiket Regular</h5>
                             <div class="row">
@@ -101,7 +94,6 @@
                             </div>
                         </div>
 
-                        <!-- VIP Ticket -->
                         <div class="mb-3 p-3 bg-light rounded">
                             <h5 class="mb-3">Tiket VIP</h5>
                             <div class="row">
@@ -120,7 +112,6 @@
                             </div>
                         </div>
 
-                        <!-- Payment Methods -->
                         <div class="mb-3">
                             <label class="form-label">Metode Pembayaran</label>
                             @php
@@ -142,7 +133,6 @@
                             </div>
                         </div>
 
-                        <!-- Image -->
                         <div class="mb-4">
                             <label for="image" class="form-label">Gambar Event</label>
                             
@@ -162,7 +152,6 @@
                             @enderror
                         </div>
 
-                        <!-- Buttons -->
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('admin.events.index') }}" class="btn btn-secondary">
                                 Batal

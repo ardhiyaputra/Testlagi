@@ -114,7 +114,6 @@
             color: #0056b3;
         }
 
-        /* Alert Styling */
         .alert {
             border: none;
             border-radius: 8px;
@@ -130,7 +129,6 @@
             border-left: 4px solid #dc3545;
         }
 
-        /* Responsive Adjustments */
         @media (max-width: 576px) {
             .auth-card {
                 padding: 2rem;
@@ -149,9 +147,7 @@
 </head>
 <body>
     <div class="auth-card">
-        <!-- LOGO -->
         <img src="{{ asset('images/ticktick2.png') }}" alt="Logo" class="auth-logo">
-
         <h3 class="auth-title">Create Your Ticketour Account</h3>
 
         @if ($errors->any())

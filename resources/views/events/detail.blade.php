@@ -3,7 +3,6 @@
 @section('content')
 <div class="container my-5">
 
-    <!-- Hero Banner -->
     <div class="position-relative rounded-4 overflow-hidden shadow-lg mb-5">
         @if($event->image)
             <img src="{{ asset('storage/' . $event->image) }}" 
@@ -18,13 +17,10 @@
         <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
         <div class="position-absolute bottom-0 start-0 p-4 text-white">
             <h1 class="fw-bold display-5">{{ $event->title }}</h1>
-            <p class="mb-0">
-                📍 {{ $event->location ?? 'Lokasi belum tersedia' }}
-            </p>
+            <p class="mb-0">📍 {{ $event->location ?? 'Lokasi belum tersedia' }}</p>
         </div>
     </div>
 
-    <!-- Event Details -->
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-4">
@@ -93,7 +89,6 @@
                         @endif
                     </div>
 
-                    {{-- Button with Auth Check --}}
                     @guest
                         <a href="{{ route('login') }}" 
                            class="btn btn-lg btn-gradient-warning w-100 rounded-pill fw-bold shadow-sm">
@@ -103,20 +98,20 @@
                             Belum punya akun? <a href="{{ route('register') }}" class="text-primary">Daftar di sini</a>
                         </p>
                     @else
-    @if(\Carbon\Carbon::parse($event->event_date)->isPast())
-        <button class="btn btn-lg btn-secondary w-100 rounded-pill fw-bold shadow-sm" disabled>
-            ⏰ Event Sudah Berakhir
-        </button>
-        <p class="text-center text-muted small mt-2 mb-0">
-            Maaf, event ini sudah kadaluarsa dan tidak bisa dibeli lagi.
-        </p>
-    @else
-        <a href="{{ route('events.show', $event->id) }}" 
-           class="btn btn-lg btn-gradient-primary w-100 rounded-pill fw-bold shadow-sm">
-            🎟 Pesan Tiket Sekarang
-        </a>
-    @endif
-@endguest
+                        @if(\Carbon\Carbon::parse($event->event_date)->isPast())
+                            <button class="btn btn-lg btn-secondary w-100 rounded-pill fw-bold shadow-sm" disabled>
+                                ⏰ Event Sudah Berakhir
+                            </button>
+                            <p class="text-center text-muted small mt-2 mb-0">
+                                Maaf, event ini sudah kadaluarsa dan tidak bisa dibeli lagi.
+                            </p>
+                        @else
+                            <a href="{{ route('events.show', $event->id) }}" 
+                               class="btn btn-lg btn-gradient-primary w-100 rounded-pill fw-bold shadow-sm">
+                                🎟 Pesan Tiket Sekarang
+                            </a>
+                        @endif
+                    @endguest
 
                 </div>
             </div>
@@ -127,13 +122,13 @@
 
 @push('styles')
 <style>
-/* Gradient Button - Primary */
 .btn-gradient-primary {
     background: linear-gradient(135deg, #4a90e2, #357ABD);
     color: #fff;
     border: none;
     transition: all 0.3s ease;
 }
+
 .btn-gradient-primary:hover {
     background: linear-gradient(135deg, #357ABD, #2d5f9a);
     transform: translateY(-2px);
@@ -141,13 +136,13 @@
     color: #fff;
 }
 
-/* Gradient Button - Warning (for guest) */
 .btn-gradient-warning {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #fff;
     border: none;
     transition: all 0.3s ease;
 }
+
 .btn-gradient-warning:hover {
     background: linear-gradient(135deg, #d97706, #b45309);
     transform: translateY(-2px);
@@ -155,15 +150,14 @@
     color: #fff;
 }
 
-/* Card & Typography */
 .card {
     border-radius: 1.2rem;
 }
+
 .card-body h3, .card-body h4 {
     letter-spacing: -0.5px;
 }
 
-/* Dark Mode Support */
 body.dark-mode .text-muted {
     color: #9ca3af !important;
 }

@@ -6,7 +6,7 @@
 <div class="container mx-auto px-4 py-8">
     
     <div class="max-w-2xl mx-auto">
-        {{-- Header --}}
+ 
         <div class="mb-6">
             <a href="{{ route('admin.creators.index') }}" 
                class="text-purple-600 hover:text-purple-800 mb-2 inline-block">
@@ -15,14 +15,11 @@
             <h1 class="text-3xl font-bold">Create New Creator</h1>
         </div>
 
-        {{-- Form --}}
         <div class="bg-white rounded-lg shadow p-6">
             <form action="{{ route('admin.creators.store') }}" 
                   method="POST" 
                   enctype="multipart/form-data">
                 @csrf
-
-                {{-- Name --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Creator Name <span class="text-red-500">*</span>
@@ -39,7 +36,6 @@
                     <p class="text-xs text-gray-500 mt-1">Slug akan dibuat otomatis dari nama</p>
                 </div>
 
-                {{-- Bio --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Bio/Description
@@ -53,7 +49,6 @@
                     @enderror
                 </div>
 
-                {{-- Avatar --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Avatar Image
@@ -83,7 +78,6 @@
                     @enderror
                 </div>
 
-                {{-- Featured Checkbox --}}
                 <div class="mb-6">
                     <label class="flex items-center cursor-pointer">
                         <input type="checkbox" 
@@ -98,10 +92,8 @@
                     </label>
                 </div>
 
-                {{-- Divider --}}
                 <hr class="my-6">
 
-                {{-- Buttons --}}
                 <div class="flex gap-3">
                     <button type="submit" 
                             class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">

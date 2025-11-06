@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
-    // Dashboard
     public function dashboard()
     {
         $events = Event::all();
@@ -17,7 +16,6 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('events', 'tickets'));
     }
 
-    // Create Event
     public function storeEvent(Request $request)
     {
         $request->validate([
@@ -40,7 +38,6 @@ class AdminController extends Controller
         return back()->with('success', 'Event berhasil dibuat.');
     }
 
-    // Delete Event
     public function deleteEvent(Event $event)
     {
         if ($event->image) {
@@ -50,22 +47,18 @@ class AdminController extends Controller
         return back()->with('success', 'Event berhasil dihapus.');
     }
 
-    // Hide / Unhide Event
     public function toggleEvent(Event $event)
     {
         $event->is_hidden = !$event->is_hidden;
         $event->save();
         return back()->with('success', 'Status event diperbarui.');
     }
-
-    // Konfirmasi Tiket
     public function confirmTicket(Ticket $ticket)
     {
         $ticket->update(['status' => 'confirmed']);
         return back()->with('success', 'Tiket berhasil dikonfirmasi.');
     }
 
-    // Reject Tiket
     public function rejectTicket(Ticket $ticket)
     {
         $ticket->update(['status' => 'rejected']);

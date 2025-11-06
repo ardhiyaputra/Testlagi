@@ -5,7 +5,6 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     
-    {{-- Featured Creators Section --}}
     @if($featuredCreators->count() > 0)
     <div class="mb-12">
         <h2 class="text-3xl font-bold mb-6">⭐ Featured Creators</h2>
@@ -31,7 +30,6 @@
     </div>
     @endif
 
-    {{-- All Creators Grid --}}
     <div>
         <h2 class="text-3xl font-bold mb-6">All Creators</h2>
         
@@ -73,6 +71,7 @@
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
+
 .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;

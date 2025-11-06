@@ -5,24 +5,20 @@
     <h2 class="mb-4 fw-bold text-center">➕ New Event</h2>
 
     <div class="row g-4">
-        <!-- Form -->
         <div class="col-md-6">
             <div class="card shadow-sm p-4">
                 <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <!-- Judul -->
                     <div class="mb-3">
                         <label class="form-label">Event Title</label>
                         <input type="text" name="title" class="form-control" required>
                     </div>
 
-                    <!-- Deskripsi -->
                     <div class="mb-3">
                         <label class="form-label">Description</label>
                         <textarea name="description" class="form-control" rows="4" required></textarea>
                     </div>
 
-                    <!-- ✅ KATEGORI -->
                     <div class="mb-3">
                         <label class="form-label">Category *</label>
                         <select name="category" class="form-select" required>
@@ -33,26 +29,22 @@
                         <small class="text-muted">Featured = event unggulan, Upcoming = event mendatang</small>
                     </div>
 
-                    <!-- Tanggal -->
                     <div class="mb-3">
                         <label class="form-label">Date & Time</label>
                         <input type="datetime-local" name="event_date" class="form-control" required>
                     </div>
 
-                    <!-- Location -->
                     <div class="mb-3">
                         <label class="form-label">Location / Venue</label>
                         <input type="text" name="location" class="form-control" placeholder="Contoh: Jakarta Convention Center, Hall A">
                         <small class="text-muted">Opsional - Bisa dikosongkan jika belum ada lokasi pasti</small>
                     </div>
 
-                    <!-- Kuota -->
                     <div class="mb-3">
                         <label class="form-label">Total Quota</label>
                         <input type="number" name="quota" class="form-control" required>
                     </div>
 
-                    <!-- Tiket -->
                     <h5 class="fw-bold mt-3">🎟 Ticket Class</h5>
                     <div class="row">
                         <div class="col-md-6">
@@ -69,7 +61,6 @@
                         </div>
                     </div>
 
-                    <!-- Payment -->
                     <div class="mb-3 mt-3">
                         <label class="form-label">Payment Method</label><br>
                         @php
@@ -83,7 +74,6 @@
                         @endforeach
                     </div>
 
-                    <!-- Poster -->
                     <div class="mb-3">
                         <label class="form-label">Event Poster</label>
                         <input type="file" name="image" class="form-control">
@@ -94,7 +84,6 @@
             </div>
         </div>
 
-        <!-- Live Preview -->
         <div class="col-md-6">
             <div class="card shadow-sm">
                 <img id="previewImg" src="https://via.placeholder.com/600x250?text=Preview+Event" class="card-img-top" style="object-fit:cover; max-height:250px;">

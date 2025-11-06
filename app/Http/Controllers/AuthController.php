@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // ================= SHOW FORM =================
     public function showLogin()
     {
         return view('auth.login');
@@ -20,7 +19,6 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // ================= LOGIN =================
     public function login(Request $request)
     {
         $credentials = $request->only('email', 'password');
@@ -28,7 +26,6 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            // Semua user (admin maupun user biasa) diarahkan ke beranda
             return redirect()->route('home');
         }
 
@@ -37,7 +34,6 @@ class AuthController extends Controller
         ]);
     }
 
-    // ================= REGISTER =================
     public function register(Request $request)
     {
         $request->validate([
@@ -50,15 +46,13 @@ class AuthController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
-            'is_admin' => false, // default user biasa
+            'is_admin' => false, 
         ]);
 
         Auth::login($user);
 
         return redirect()->route('home');
     }
-
-    // ================= LOGOUT =================
     public function logout(Request $request)
     {
         Auth::logout();

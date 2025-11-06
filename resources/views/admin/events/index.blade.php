@@ -2,7 +2,6 @@
 
 @section('content')
 <style>
-    /* Custom CSS for Professional Event List Styling - Scoped to Content */
     .event-list-container {
         background-color: #f8f9fa;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -63,7 +62,6 @@
         box-shadow: 0 6px 16px rgba(0,123,255,0.4);
     }
 
-    /* Alert Styling */
     .event-list-container .alert {
         border: none;
         border-radius: 8px;
@@ -79,7 +77,6 @@
         border-left: 4px solid #28a745;
     }
 
-    /* Table Styling */
     .event-list-container .table {
         margin-bottom: 0;
         border-radius: 8px;
@@ -120,7 +117,6 @@
         color: #6c757d !important;
     }
 
-    /* Image in Table */
     .event-list-container img.rounded.shadow-sm {
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -136,7 +132,6 @@
         color: #adb5bd !important;
     }
 
-    /* Badges */
     .event-list-container .badge {
         padding: 0.5rem 1rem;
         border-radius: 20px;
@@ -155,7 +150,6 @@
         color: #ffffff;
     }
 
-    /* Action Buttons */
     .event-list-container .btn-sm {
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
@@ -214,7 +208,6 @@
         gap: 0.5rem;
     }
 
-    /* Empty State */
     .event-list-container .text-center.text-muted.py-4 {
         padding: 3rem 1rem !important;
         color: #adb5bd !important;
@@ -227,7 +220,6 @@
         margin-bottom: 1rem;
     }
 
-    /* Responsive Adjustments */
     @media (max-width: 768px) {
         .event-list-container {
             padding: 1rem 0;
@@ -269,7 +261,6 @@
         }
     }
 
-    /* Table Responsive Enhancements */
     .event-list-container .table-responsive {
         border-radius: 8px;
         overflow: hidden;
@@ -287,7 +278,6 @@
                     </a>
                 </div>
 
-                {{-- Alert --}}
                 @if(session('success'))
                     <div class="alert alert-success shadow-sm">{{ session('success') }}</div>
                 @endif

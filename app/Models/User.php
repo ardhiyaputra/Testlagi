@@ -27,14 +27,12 @@ class User extends Authenticatable
         return $this->hasMany(Ticket::class);
     }
 
-    // ✅ TAMBAHAN: Relasi following creators
     public function followingCreators()
     {
         return $this->belongsToMany(Creator::class, 'creator_user')
             ->withTimestamps();
     }
 
-    // Check if user is following a creator
     public function isFollowing($creatorId)
     {
         return $this->followingCreators()->where('creator_id', $creatorId)->exists();

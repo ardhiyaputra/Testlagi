@@ -15,16 +15,15 @@ class Event extends Model
         'image',
         'is_hidden',
         'event_date',
-        'location',          // ✅ TAMBAHKAN INI
+        'location',         
         'quota',
         'regular_quota',
         'regular_price',
         'vip_quota',
         'vip_price',
-        'payment_methods',   // ✅ FIX: harusnya payment_methods (jamak), bukan payment_method
+        'payment_methods',   
     ];
 
-    // 🔥 Relasi ke tiket
     public function tickets()
     {
         return $this->hasMany(Ticket::class);

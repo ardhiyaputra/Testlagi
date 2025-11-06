@@ -4,8 +4,6 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    
-    {{-- Header --}}
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-bold">Manage Creators</h1>
         <a href="{{ route('admin.creators.create') }}" 
@@ -14,14 +12,12 @@
         </a>
     </div>
 
-    {{-- Success Message --}}
     @if(session('success'))
     <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
         {{ session('success') }}
     </div>
     @endif
 
-    {{-- Creators Table --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
@@ -72,7 +68,7 @@
                         @endif
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
-                        {{-- Toggle Featured --}}
+
                         <form action="{{ route('admin.creators.toggleFeatured', $creator) }}" 
                               method="POST" 
                               class="inline">
@@ -83,20 +79,17 @@
                             </button>
                         </form>
 
-                        {{-- Edit --}}
                         <a href="{{ route('admin.creators.edit', $creator) }}" 
                            class="text-indigo-600 hover:text-indigo-900">
                             Edit
                         </a>
 
-                        {{-- View --}}
                         <a href="{{ route('creators.show', $creator->slug) }}" 
                            target="_blank"
                            class="text-green-600 hover:text-green-900">
                             View
                         </a>
 
-                        {{-- Delete --}}
                         <form action="{{ route('admin.creators.destroy', $creator) }}" 
                               method="POST" 
                               class="inline"

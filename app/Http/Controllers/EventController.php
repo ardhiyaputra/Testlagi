@@ -4,27 +4,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Event;
-use App\Models\Creator; // ✅ TAMBAHAN
+use App\Models\Creator; 
 
 class EventController extends Controller
 {
-    // ================== ADMIN ==================
+
     public function index()
     {
-        $events = Event::with('creator')->latest()->get(); // ✅ TAMBAHAN: with creator
+        $events = Event::with('creator')->latest()->get(); 
         return view('admin.events.index', compact('events'));
     }
 
     public function create()
     {
-        $creators = Creator::orderBy('name')->get(); // ✅ TAMBAHAN
+        $creators = Creator::orderBy('name')->get();
         return view('admin.events.create', compact('creators'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'creator_id' => 'nullable|exists:creators,id', // ✅ TAMBAHAN
+            'creator_id' => 'nullable|exists:creators,id', 
             'title' => 'required|string|max:255',
             'description' => 'required',
             'event_date' => 'required|date',
@@ -40,7 +40,6 @@ class EventController extends Controller
             'image' => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
         ]);
 
-        // Default payment methods kalau admin tidak isi
         $defaultMethods = ['Transfer Bank','QRIS','OVO','Gopay','Dana'];
         $validated['payment_methods'] = json_encode(
             $request->payment_methods ?? $defaultMethods
@@ -57,14 +56,14 @@ class EventController extends Controller
 
     public function edit(Event $event)
     {
-        $creators = Creator::orderBy('name')->get(); // ✅ TAMBAHAN
+        $creators = Creator::orderBy('name')->get(); 
         return view('admin.events.edit', compact('event', 'creators'));
     }
 
     public function update(Request $request, Event $event)
     {
         $validated = $request->validate([
-            'creator_id' => 'nullable|exists:creators,id', // ✅ TAMBAHAN
+            'creator_id' => 'nullable|exists:creators,id', 
             'title' => 'required|string|max:255',
             'description' => 'required',
             'event_date' => 'required|date',
@@ -80,14 +79,13 @@ class EventController extends Controller
             'image' => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
         ]);
 
-        // Default payment methods kalau admin tidak isi
         $defaultMethods = ['Transfer Bank','QRIS','OVO','Gopay','Dana'];
         $validated['payment_methods'] = json_encode(
             $request->payment_methods ?? $defaultMethods
         );
 
         if ($request->hasFile('image')) {
-            // Delete old image
+
             if ($event->image && file_exists(storage_path('app/public/' . $event->image))) {
                 unlink(storage_path('app/public/' . $event->image));
             }
@@ -120,13 +118,12 @@ class EventController extends Controller
         return back()->with('success', 'Event berhasil ditampilkan kembali.');
     }
 
-    // ================== USER ==================
     public function show(Event $event)
     {
         if ($event->is_hidden) {
             abort(404);
         }
-        $event->load('creator'); // ✅ TAMBAHAN: load creator relationship
+        $event->load('creator'); 
         return view('events.show', compact('event'));
     }
 
@@ -135,7 +132,7 @@ class EventController extends Controller
         if ($event->is_hidden) {
             abort(404);
         }
-        $event->load('creator'); // ✅ TAMBAHAN: load creator relationship
+        $event->load('creator'); 
         return view('events.detail', compact('event'));
     }
 }

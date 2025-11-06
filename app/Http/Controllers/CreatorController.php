@@ -8,9 +8,7 @@ use Illuminate\Support\Str;
 
 class CreatorController extends Controller
 {
-    // ================== USER - PUBLIC ==================
     
-    // List featured creators (untuk homepage/landing)
     public function index()
     {
         $featuredCreators = Creator::where('is_featured', true)
@@ -25,7 +23,6 @@ class CreatorController extends Controller
         return view('creators.index', compact('featuredCreators', 'allCreators'));
     }
 
-    // Creator profile page (show events)
     public function show($slug)
     {
         $creator = Creator::where('slug', $slug)
@@ -40,7 +37,6 @@ class CreatorController extends Controller
         return view('creators.show', compact('creator', 'upcomingEvents', 'pastEvents', 'isFollowing'));
     }
 
-    // Follow/Unfollow creator
     public function toggleFollow(Creator $creator)
     {
         if (!auth()->check()) {
@@ -60,7 +56,6 @@ class CreatorController extends Controller
         ]);
     }
 
-    // ================== ADMIN ==================
     
     public function adminIndex()
     {
@@ -116,7 +111,6 @@ class CreatorController extends Controller
         $validated['is_featured'] = $request->has('is_featured');
 
         if ($request->hasFile('avatar')) {
-            // Delete old avatar
             if ($creator->avatar && file_exists(storage_path('app/public/' . $creator->avatar))) {
                 unlink(storage_path('app/public/' . $creator->avatar));
             }
@@ -131,12 +125,10 @@ class CreatorController extends Controller
 
     public function destroy(Creator $creator)
     {
-        // Delete avatar
         if ($creator->avatar && file_exists(storage_path('app/public/' . $creator->avatar))) {
             unlink(storage_path('app/public/' . $creator->avatar));
         }
 
-        // Set events creator_id to null instead of deleting events
         $creator->events()->update(['creator_id' => null]);
 
         $creator->delete();

@@ -6,7 +6,6 @@
 <div class="container mx-auto px-4 py-8">
     
     <div class="max-w-2xl mx-auto">
-        {{-- Header --}}
         <div class="mb-6">
             <a href="{{ route('admin.creators.index') }}" 
                class="text-purple-600 hover:text-purple-800 mb-2 inline-block">
@@ -16,7 +15,6 @@
             <p class="text-gray-600 mt-1">Update information for {{ $creator->name }}</p>
         </div>
 
-        {{-- Form --}}
         <div class="bg-white rounded-lg shadow p-6">
             <form action="{{ route('admin.creators.update', $creator) }}" 
                   method="POST" 
@@ -24,7 +22,6 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Name --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Creator Name <span class="text-red-500">*</span>
@@ -43,7 +40,6 @@
                     </p>
                 </div>
 
-                {{-- Bio --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Bio/Description
@@ -57,13 +53,11 @@
                     @enderror
                 </div>
 
-                {{-- Avatar --}}
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Avatar Image
                     </label>
                     
-                    {{-- Current Avatar --}}
                     <div class="mb-3">
                         <p class="text-xs text-gray-600 mb-2">Current Avatar:</p>
                         <img src="{{ $creator->avatar_url }}" 
@@ -72,7 +66,6 @@
                              id="current-avatar">
                     </div>
 
-                    {{-- New Avatar Upload --}}
                     <div class="flex items-center gap-4">
                         <div id="preview-container" class="hidden">
                             <img id="image-preview" 
@@ -98,7 +91,6 @@
                     @enderror
                 </div>
 
-                {{-- Featured Checkbox --}}
                 <div class="mb-6">
                     <label class="flex items-center cursor-pointer">
                         <input type="checkbox" 
@@ -113,7 +105,6 @@
                     </label>
                 </div>
 
-                {{-- Stats Info (Read-only) --}}
                 <div class="bg-gray-50 rounded-lg p-4 mb-6">
                     <h3 class="text-sm font-medium text-gray-700 mb-3">Creator Statistics</h3>
                     <div class="grid grid-cols-2 gap-4 text-center">
@@ -128,10 +119,8 @@
                     </div>
                 </div>
 
-                {{-- Divider --}}
                 <hr class="my-6">
 
-                {{-- Buttons --}}
                 <div class="flex gap-3">
                     <button type="submit" 
                             class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
@@ -150,7 +139,6 @@
             </form>
         </div>
 
-        {{-- Danger Zone --}}
         <div class="bg-red-50 border border-red-200 rounded-lg p-6 mt-6">
             <h3 class="text-lg font-semibold text-red-800 mb-2">Danger Zone</h3>
             <p class="text-sm text-red-600 mb-4">

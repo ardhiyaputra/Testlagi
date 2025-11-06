@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TicketCall</title>
 
-    {{-- Bootstrap 5 --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -28,7 +27,7 @@
         }
 
         .nav-link:hover {
-            color: #ffc107 !important; /* kuning */
+            color: #ffc107 !important;
         }
 
         .btn-custom {
@@ -54,7 +53,6 @@
             transform: translateY(-3px);
         }
 
-        /* Dark Mode */
         body.dark-mode {
             background-color: #121212;
             color: #eaeaea;
@@ -76,7 +74,6 @@
     </style>
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">🎫 Ticketour</a>
@@ -85,16 +82,13 @@
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-                <!-- Left Menu -->
                 <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ route('home') }}"></a>
                     </li>
                 </ul>
 
-                <!-- Right Menu -->
                 <ul class="navbar-nav align-items-center gap-2">
-                    <!-- Dark Mode Toggle -->
                     <li class="nav-item">
                         <button class="btn btn-outline-warning btn-sm btn-custom" id="toggleDark">⏾</button>
                     </li>
@@ -136,15 +130,12 @@
         </div>
     </nav>
 
-    <!-- Content -->
     <main class="container mb-5">
         @yield('content')
     </main>
 
-    {{-- Bootstrap JS --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    {{-- Dark Mode Script --}}
     <script>
         const toggleBtn = document.getElementById("toggleDark");
         const body = document.body;
@@ -166,7 +157,6 @@
         });
     </script>
 
-    {{-- Tambahan Script per halaman --}}
-    @stack('scripts')   <!-- ✅ FIX disini -->
+    @stack('scripts')
 </body>
 </html>

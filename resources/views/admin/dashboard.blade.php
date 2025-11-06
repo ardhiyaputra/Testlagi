@@ -168,7 +168,7 @@
         <h1 class="mb-5 text-center fw-bold">𓏬 Admin Control Panel</h1>
 
         <div class="row g-4 justify-content-center">
-            <!-- Kelola Event -->
+            
             <div class="col-md-4">
                 <div class="card shadow-sm text-center p-4 h-100">
                     <h3 class="mb-3">📅 Event Management</h3>
@@ -177,7 +177,6 @@
                 </div>
             </div>
 
-            <!-- Konfirmasi Tiket -->
             <div class="col-md-4">
                 <div class="card shadow-sm text-center p-4 h-100">
                     <h3 class="mb-3">🎟 Ticket Verification</h3>
@@ -186,7 +185,6 @@
                 </div>
             </div>
 
-            <!-- Statistik -->
             <div class="col-md-4">
                 <div class="card shadow-sm text-center p-4 h-100">
                     <h3 class="mb-3">📊 Statistics</h3>
@@ -195,7 +193,6 @@
                 </div>
             </div>
 
-            <!-- 🔍 QR Scanner -->
             <div class="col-md-4">
                 <div class="card shadow-sm text-center p-4 h-100">
                     <h3 class="mb-3">🔍 QR Ticket Scanner</h3>

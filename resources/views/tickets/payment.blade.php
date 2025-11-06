@@ -9,7 +9,7 @@
                     <h3 class="mb-0 fw-bold">💳 Konfirmasi Pembayaran</h3>
                 </div>
                 <div class="card-body p-4">
-                    {{-- Event Info --}}
+                
                     <div class="mb-4 p-3 bg-light rounded-3">
                         <h5 class="fw-bold text-primary mb-3">Detail Event</h5>
                         <div class="row g-3">
@@ -25,7 +25,6 @@
                         </div>
                     </div>
 
-                    {{-- Tickets Summary --}}
                     <div class="mb-4">
                         <h5 class="fw-bold text-primary mb-3">Ringkasan Tiket</h5>
                         <div class="table-responsive">
@@ -67,18 +66,16 @@
                                         </tr>
                                     @endforeach
                                     
-                                    {{-- Calculate service fee --}}
                                     @php
                                         $serviceFee = $subtotalTickets > 0 ? max($subtotalTickets * 0.025, 25000) : 0;
                                         $grandTotal = $subtotalTickets + $serviceFee;
-                                    @endphp
-                                    
-                                    {{-- Subtotal row --}}
+                                    @endphp                                    
+                                
                                     <tr class="table-light">
                                         <td colspan="3" class="text-end fw-bold text-dark">Subtotal:</td>
                                         <td class="text-end fw-bold text-primary">Rp {{ number_format($subtotalTickets, 0, ',', '.') }}</td>
                                     </tr>
-                                    {{-- Service fee row --}}
+                                    
                                     <tr class="table-light">
                                         <td colspan="3" class="text-end text-muted">Biaya Penanganan (2.5%):</td>
                                         <td class="text-end text-success">Rp {{ number_format($serviceFee, 0, ',', '.') }}</td>
@@ -94,7 +91,6 @@
                         </div>
                     </div>
 
-                    {{-- Payment Instructions --}}
                     <div class="mb-4">
                         <h5 class="fw-bold text-primary mb-3">Instruksi Pembayaran</h5>
                         <div class="alert alert-info rounded-3 border-0 shadow-sm">
@@ -131,7 +127,6 @@
                         </div>
                     </div>
 
-                    {{-- Important Notes --}}
                     <div class="alert alert-warning rounded-3 border-0 shadow-sm mb-4">
                         <i class="fas fa-exclamation-triangle me-2 text-warning"></i>
                         <strong class="text-warning">Penting!</strong>
@@ -143,9 +138,7 @@
                         </ul>
                     </div>
 
-                    {{-- Action Buttons --}}
                     @if($ticket->status === 'pending' && !in_array($ticket->status, ['confirmed', 'rejected']))
-                        {{-- User belum bayar, bisa klik "Saya Sudah Bayar" --}}
                         <form action="{{ route('tickets.processPayment', $ticket->id) }}" method="POST" class="mb-0">
                             @csrf
                             <div class="d-flex justify-content-between gap-2">
@@ -158,7 +151,6 @@
                             </div>
                         </form>
                     @elseif($ticket->status === 'confirmed')
-                        {{-- Tiket sudah dikonfirmasi admin --}}
                         <div class="alert alert-success text-center rounded-3 border-0 shadow-sm mb-3">
                             <i class="fas fa-check-circle fa-2x mb-2 text-success"></i>
                             <h5 class="fw-bold text-success mb-2">Tiket Sudah Dikonfirmasi!</h5>
@@ -170,7 +162,6 @@
                             </a>
                         </div>
                     @elseif($ticket->status === 'rejected')
-                        {{-- Tiket ditolak admin --}}
                         <div class="alert alert-danger text-center rounded-3 border-0 shadow-sm mb-3">
                             <i class="fas fa-times-circle fa-2x mb-2 text-danger"></i>
                             <h5 class="fw-bold text-danger mb-2">Tiket Ditolak</h5>
@@ -182,7 +173,6 @@
                             </a>
                         </div>
                     @else
-                        {{-- Status lainnya (paid, waiting confirmation) --}}
                         <div class="alert alert-info text-center rounded-3 border-0 shadow-sm mb-3">
                             <i class="fas fa-hourglass-half fa-2x mb-2 text-info"></i>
                             <h5 class="fw-bold text-info mb-2">Menunggu Verifikasi</h5>
@@ -275,7 +265,6 @@ code {
     transform: scale(1.02);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .card-body {
         padding: 1.5rem !important;

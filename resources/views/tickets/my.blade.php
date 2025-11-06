@@ -10,7 +10,6 @@
             </a>
         </div>
 
-        {{-- Alert Messages --}}
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-sm mb-4" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
@@ -139,7 +138,6 @@
                 </div>
             </div>
 
-            {{-- Summary Statistics --}}
             <div class="row mt-4 g-3">
                 <div class="col-md-3 col-sm-6">
                     <div class="card bg-warning text-dark border-0 shadow-sm rounded-3 h-100 dashboard-card">
@@ -185,7 +183,6 @@
 
 @push('styles')
 <style>
-/* Light Theme (Default) */
 .container-fluid {
     background: transparent;
 }
@@ -274,7 +271,6 @@
     color: #721c24;
 }
 
-/* Dark Mode Overrides */
 body.dark-mode .text-dark,
 body.dark-mode .dark-mode-text {
     color: #eaeaea !important;
@@ -347,7 +343,6 @@ body.dark-mode .alert-danger {
     border-left-color: #dc3545;
 }
 
-/* Statistics Cards in Dark Mode */
 body.dark-mode .card.bg-warning {
     background: linear-gradient(135deg, #ff8c00, #e67e22) !important;
     color: #ffffff !important;
@@ -369,12 +364,10 @@ body.dark-mode .card.bg-primary {
     background: linear-gradient(135deg, #004085, #003d82) !important;
 }
 
-/* Empty State in Dark Mode */
 body.dark-mode .card-body.text-center.py-5 {
     background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .d-flex.justify-content-between {
         flex-direction: column;
