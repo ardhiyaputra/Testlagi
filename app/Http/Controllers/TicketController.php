@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Ticket;
 use App\Models\Event;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Carbon\Carbon; // ✅ Tambahan untuk cek tanggal
 
 class TicketController extends Controller
 {
@@ -19,29 +20,18 @@ class TicketController extends Controller
     public function confirm(Ticket $ticket)
     {
         $ticket->update(['status' => 'confirmed']);
-        
-        // TODO: Kirim email notifikasi ke user bahwa tiket sudah dikonfirmasi
-        // Mail::to($ticket->user->email)->send(new TicketConfirmed($ticket));
-        
         return back()->with('success', 'Tiket berhasil dikonfirmasi. User dapat melihat QR Code.');
     }
 
     public function reject(Ticket $ticket)
     {
-        // Kembalikan quota event saat tiket ditolak
         $event = $ticket->event;
-        
         if ($ticket->class === 'vip') {
             $event->increment('vip_quota', $ticket->quantity);
         } else {
             $event->increment('regular_quota', $ticket->quantity);
         }
-        
         $ticket->update(['status' => 'rejected']);
-        
-        // TODO: Kirim email notifikasi ke user bahwa tiket ditolak
-        // Mail::to($ticket->user->email)->send(new TicketRejected($ticket));
-        
         return back()->with('success', 'Tiket berhasil ditolak dan quota dikembalikan.');
     }
 
@@ -70,7 +60,7 @@ class TicketController extends Controller
 
         if ($ticket->status === 'confirmed') {
             return response()->json([
-                'status' => 'success', // Changed from 'used'
+                'status' => 'success',
                 'message' => '✅ Ticket verified successfully!',
                 'data' => [
                     'event' => $ticket->event->title,
@@ -92,51 +82,29 @@ class TicketController extends Controller
 
     public function entryVerifyScan(Request $request)
     {
-        $request->validate([
-            'qr_data' => 'required|string'
-        ]);
+        $request->validate(['qr_data' => 'required|string']);
 
         try {
             $data = json_decode($request->qr_data, true);
-            
             if (!$data || !isset($data['ticket_id'])) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'QR Code tidak valid!'
-                ], 400);
+                return response()->json(['success' => false, 'message' => 'QR Code tidak valid!'], 400);
             }
 
             $ticket = Ticket::with(['event', 'user'])->find($data['ticket_id']);
-
             if (!$ticket) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tiket tidak ditemukan!'
-                ], 404);
+                return response()->json(['success' => false, 'message' => 'Tiket tidak ditemukan!'], 404);
             }
 
             if ($ticket->status === 'pending') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tiket masih menunggu konfirmasi admin!',
-                    'ticket' => $ticket
-                ], 400);
+                return response()->json(['success' => false, 'message' => 'Tiket masih menunggu konfirmasi admin!'], 400);
             }
 
             if ($ticket->status === 'rejected') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tiket telah ditolak oleh admin!',
-                    'ticket' => $ticket
-                ], 400);
+                return response()->json(['success' => false, 'message' => 'Tiket telah ditolak oleh admin!'], 400);
             }
 
             if ($ticket->status !== 'confirmed') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tiket belum dikonfirmasi!',
-                    'ticket' => $ticket
-                ], 400);
+                return response()->json(['success' => false, 'message' => 'Tiket belum dikonfirmasi!'], 400);
             }
 
             return response()->json([
@@ -146,26 +114,17 @@ class TicketController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Terjadi kesalahan: ' . $e->getMessage()
-            ], 500);
+            return response()->json(['success' => false, 'message' => 'Terjadi kesalahan: ' . $e->getMessage()], 500);
         }
     }
 
     // ================= USER =================
     public function myTickets()
     {
-        $tickets = auth()->user()
-            ->tickets()
-            ->with('event')
-            ->latest()
-            ->get();
-
+        $tickets = auth()->user()->tickets()->with('event')->latest()->get();
         return view('tickets.my', compact('tickets'));
     }
 
-    // Show QR Code untuk tiket (per quantity)
     public function showQr(Ticket $ticket)
     {
         if ($ticket->user_id !== auth()->id()) {
@@ -176,14 +135,18 @@ class TicketController extends Controller
             return back()->with('error', 'QR Code hanya tersedia untuk tiket yang sudah dikonfirmasi oleh admin.');
         }
 
-        $qrCodes = $ticket->qr_data; // array of QR data per quantity
-
+        $qrCodes = $ticket->qr_data;
         return view('tickets.qr', compact('ticket', 'qrCodes'));
     }
 
     // ================= BOOK =================
     public function store(Request $request, Event $event)
     {
+        // ✅ Tambahan: Cek apakah event sudah kadaluarsa
+        if ($event->isExpired()) {
+            return back()->withErrors(['error' => 'Event sudah berakhir dan tidak bisa dibeli.']);
+        }
+
         $request->validate([
             'customer_name' => 'required|string|max:255',
             'customer_email' => 'required|email|max:255',
@@ -210,7 +173,7 @@ class TicketController extends Controller
         if ($regularQty > 0) {
             $regularTicket = $event->tickets()->create([
                 'user_id' => auth()->id(),
-                'class' => 'reguler', // ⚠️ Note: Seharusnya 'regular' (sesuai saran migration)
+                'class' => 'reguler',
                 'quantity' => $regularQty,
                 'payment_method' => $request->payment_method,
                 'status' => 'pending',
@@ -235,7 +198,7 @@ class TicketController extends Controller
         session(['payment_tickets' => collect($createdTickets)->pluck('id')->toArray()]);
 
         return redirect()->route('tickets.payment', $firstTicket->id)
-                        ->with('success', 'Pemesanan berhasil! Silakan lakukan pembayaran.');
+            ->with('success', 'Pemesanan berhasil! Silakan lakukan pembayaran.');
     }
 
     // ================= PAYMENT =================
@@ -247,9 +210,9 @@ class TicketController extends Controller
 
         $paymentTicketIds = session('payment_tickets', [$ticket->id]);
         $allTickets = Ticket::with('event')
-                           ->whereIn('id', $paymentTicketIds)
-                           ->where('user_id', auth()->id())
-                           ->get();
+            ->whereIn('id', $paymentTicketIds)
+            ->where('user_id', auth()->id())
+            ->get();
 
         $totalPrice = $allTickets->sum(function ($t) {
             $price = $t->class === 'vip' ? $t->event->vip_price : $t->event->regular_price;
@@ -265,25 +228,16 @@ class TicketController extends Controller
             abort(403, 'Unauthorized access');
         }
 
-        // ✅ FIX: Tetap pending, tunggu konfirmasi admin
-        // Status akan diubah menjadi 'confirmed' oleh admin di method confirm()
-        
         $paymentTicketIds = session('payment_tickets', [$ticket->id]);
         $allTickets = Ticket::whereIn('id', $paymentTicketIds)
-                           ->where('user_id', auth()->id())
-                           ->get();
+            ->where('user_id', auth()->id())
+            ->get();
 
-        // Update semua ticket yang dibeli ke status pending (tetap pending)
         foreach ($allTickets as $t) {
             $t->update(['status' => 'pending']);
         }
 
-        // Clear session
         session()->forget('payment_tickets');
-
-        // TODO: Kirim email ke admin untuk notifikasi ada pemesanan baru
-        // Mail::to(config('mail.admin_email'))->send(new NewTicketOrder($allTickets));
-
         return redirect()->route('tickets.my')
             ->with('success', 'Pembayaran berhasil disubmit. Menunggu konfirmasi dari admin.');
     }
@@ -295,12 +249,10 @@ class TicketController extends Controller
             abort(403, 'Unauthorized access');
         }
 
-        // Hanya bisa cancel kalau masih pending
         if ($ticket->status !== 'pending') {
             return back()->with('error', 'Hanya tiket dengan status pending yang bisa dibatalkan.');
         }
 
-        // Kembalikan quota
         $event = $ticket->event;
         if ($ticket->class === 'vip') {
             $event->increment('vip_quota', $ticket->quantity);
@@ -308,9 +260,7 @@ class TicketController extends Controller
             $event->increment('regular_quota', $ticket->quantity);
         }
 
-        // Hapus tiket
         $ticket->delete();
-
         return back()->with('success', 'Tiket berhasil dibatalkan dan quota dikembalikan.');
     }
 }

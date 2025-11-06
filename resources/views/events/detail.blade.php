@@ -103,11 +103,21 @@
                             Belum punya akun? <a href="{{ route('register') }}" class="text-primary">Daftar di sini</a>
                         </p>
                     @else
-                        <a href="{{ route('events.show', $event->id) }}" 
-                           class="btn btn-lg btn-gradient-primary w-100 rounded-pill fw-bold shadow-sm">
-                            🎟 Pesan Tiket Sekarang
-                        </a>
-                    @endguest
+    @if(\Carbon\Carbon::parse($event->event_date)->isPast())
+        <button class="btn btn-lg btn-secondary w-100 rounded-pill fw-bold shadow-sm" disabled>
+            ⏰ Event Sudah Berakhir
+        </button>
+        <p class="text-center text-muted small mt-2 mb-0">
+            Maaf, event ini sudah kadaluarsa dan tidak bisa dibeli lagi.
+        </p>
+    @else
+        <a href="{{ route('events.show', $event->id) }}" 
+           class="btn btn-lg btn-gradient-primary w-100 rounded-pill fw-bold shadow-sm">
+            🎟 Pesan Tiket Sekarang
+        </a>
+    @endif
+@endguest
+
                 </div>
             </div>
         </div>
