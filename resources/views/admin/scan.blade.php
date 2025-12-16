@@ -13,7 +13,11 @@
         <p><strong>Class:</strong> <span id="ticketClass"></span></p>
         <p><strong>Ticket No:</strong> <span id="ticketQty"></span></p>
         <p><strong>Status:</strong> <span id="ticketStatus"></span></p>
+
+        <button id="restartScan" class="btn btn-outline-light mt-3">🔄 Scan Lagi</button>
     </div>
+
+    <div id="errorBox" class="mt-4 text-danger fw-bold"></div>
 </div>
 
 <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
@@ -21,9 +25,44 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const resultDiv = document.getElementById("result");
+    const errorBox = document.getElementById("errorBox");
+    const restartBtn = document.getElementById("restartScan");
     const reader = new Html5Qrcode("reader");
 
-    function onScanSuccess(decodedText, decodedResult) {
+    async function startScanner() {
+        try {
+            errorBox.innerText = "";
+            resultDiv.style.display = "none";
+
+            const devices = await Html5Qrcode.getCameras();
+            if (!devices || devices.length === 0) {
+                throw new Error("Tidak ada kamera yang terdeteksi!");
+            }
+
+            const cameraId = devices[0].id; // kamera belakang jika ada
+
+            await reader.start(
+                cameraId,
+                { fps: 10, qrbox: 250 },
+                onScanSuccess,
+                (error) => {}
+            );
+
+        } catch (err) {
+            console.error(err);
+            errorBox.innerText = "⚠️ Kamera tidak bisa diakses: " + err.message;
+        }
+    }
+
+    async function stopScanner() {
+        try {
+            await reader.stop();
+        } catch (err) {
+            console.error("Gagal stop scanner:", err);
+        }
+    }
+
+    function onScanSuccess(decodedText) {
         try {
             const data = JSON.parse(decodedText);
             console.log("QR Data:", data);
@@ -44,19 +83,20 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById("ticketStatus").innerText = getValue("status", "ticket_status", "state");
 
             resultDiv.style.display = "block";
-            reader.stop();
+            stopScanner();
+
         } catch (e) {
             alert("⚠️ QR Code tidak valid atau format JSON salah.");
             console.error(e);
         }
     }
 
-    reader.start(
-        { facingMode: "environment" },
-        { fps: 10, qrbox: 250 },
-        onScanSuccess,
-        (error) => {}
-    );
+    restartBtn.addEventListener("click", () => {
+        resultDiv.style.display = "none";
+        startScanner();
+    });
+
+    startScanner();
 });
 </script>
 @endsection
